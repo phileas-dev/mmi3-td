@@ -48,14 +48,14 @@ export class TmdbMovieSyncService {
    * Met à jour un film local à partir du détail TMDB.
    */
   async sync(tmdbId: number): Promise<ChangedMovieColumn[]> {
-    const remoteMovie = await this.tmdbService.details(tmdbId)
-    const remoteAttributes = toMovieAttributes(remoteMovie)
     const localMovie = await Movie.findBy('tmdbId', tmdbId)
 
     if (!localMovie) {
       return []
     }
 
+    const remoteMovie = await this.tmdbService.details(tmdbId)
+    const remoteAttributes = toMovieAttributes(remoteMovie)
     const changedColumns: ChangedMovieColumn[] = []
     const changedAttributes: Partial<TmdbMovieAttributes> = {}
 

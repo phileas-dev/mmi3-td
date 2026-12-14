@@ -104,8 +104,15 @@ test.group('TmdbMovieSyncService', (group) => {
   })
 
   test('ignore un film supprimé localement', async ({ assert }) => {
-    const service = new TmdbMovieSyncService(provider(REMOTE_MOVIE))
+    let detailsCalls = 0
+    const service = new TmdbMovieSyncService({
+      async details() {
+        detailsCalls++
+        return REMOTE_MOVIE
+      },
+    })
 
     assert.deepEqual(await service.sync(REMOTE_MOVIE.id), [])
+    assert.equal(detailsCalls, 0)
   })
 })
